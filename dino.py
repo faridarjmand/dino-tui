@@ -3,6 +3,7 @@
 import curses
 import random
 import time
+import webbrowser
 from dataclasses import dataclass, field
 
 DINO = (
@@ -17,6 +18,30 @@ DINO_RUN = DINO[:-1] + ('   # #    ',)
 DINO_AIR = DINO[:-1] + ('  ##      ',)
 CACTUS = ('  #  ', '# # #', '#####', '  #  ')
 PLAYER_X = 7
+
+
+PROFILE_LINKS = {
+    "l": ("LinkedIn", "https://www.linkedin.com/in/faridarjmand/", "linkedin.com/in/faridarjmand"),
+    "g": ("GitHub", "https://github.com/faridarjmand", "github.com/faridarjmand"),
+    "f": ("Website", "https://farid.wtf/", "farid.wtf"),
+}
+
+def open_profile(key):
+    if key < 0 or key > 255:
+        return False
+    info = PROFILE_LINKS.get(chr(key).lower())
+    if info is None:
+        return False
+    try:
+        webbrowser.open_new_tab(info[1])
+    except (webbrowser.Error, OSError):
+        pass  # The visible URL remains available if no browser is configured.
+    return True
+
+def profile_lines(cols):
+    for key, (_, url, short) in PROFILE_LINKS.items():
+        prefix = f"[{key.upper()}] "
+        yield prefix + (url if len(prefix + url) < cols else short)
 
 
 @dataclass
@@ -136,13 +161,15 @@ def main(win):
         win.erase()
         if key in (ord('q'), ord('Q'), 27):
             return
-        if rows < 20 or cols < 48:
-            center(win, rows//2, 'Resize terminal to at least 48 x 20.')
+        if rows < 23 or cols < 48:
+            center(win, rows//2, 'Resize terminal to at least 48 x 23.')
             win.refresh()
             continue
         if game is None or game.width != cols or key in (ord('r'), ord('R')):
             game = Game(cols)
             paused = False
+        if open_profile(key) and game.state == 'playing':
+            paused = True
         if key in (ord('p'), ord('P')) and game.state == 'playing':
             paused = not paused
         if key in (ord(' '), curses.KEY_UP) and not paused:
@@ -154,7 +181,7 @@ def main(win):
         if not paused:
             game.tick(dt)
         best = max(best, game.score)
-        ground = rows - 4
+        ground = rows - 7
         center(win, 0, f'D I N O   /   SCORE {game.score:05d}   BEST {best:05d}', green | curses.A_BOLD)
         center(win, 2, 'THE TERMINAL DESERT RUNNER', muted | curses.A_DIM)
         write(win, 5, max(3, cols//5), ' .--. ', muted | curses.A_DIM)
@@ -174,8 +201,10 @@ def main(win):
             center(win, rows//2, ' GAME OVER  /  SPACE TO RETRY ', curses.A_REVERSE | curses.A_BOLD)
         elif paused:
             center(win, rows//2, ' PAUSED  /  P TO RESUME ', curses.A_REVERSE | curses.A_BOLD)
-        center(win, rows-2, 'Space / Up jump    P pause    R restart    Q quit')
-        center(win, rows-1, 'Created by Farid Arjmand Manesh', curses.A_DIM)
+        center(win, rows-5, 'Space / Up jump    P pause    R restart    Q quit')
+        center(win, rows-4, 'Created by Farid Arjmand Manesh', curses.A_DIM)
+        for index, line in enumerate(profile_lines(cols)):
+            center(win, rows-3+index, line, green | curses.A_UNDERLINE)
         win.refresh()
 
 

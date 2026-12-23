@@ -1,8 +1,22 @@
 import random
 import unittest
+from unittest.mock import patch
+from dino import open_profile, profile_lines
 from dino import Game, Obstacle, PLAYER_X
 
 class DinoTests(unittest.TestCase):
+    def test_profile_shortcuts(self):
+        with patch("dino.webbrowser.open_new_tab") as open_tab:
+            self.assertTrue(open_profile(ord("L")))
+            open_tab.assert_called_with("https://www.linkedin.com/in/faridarjmand/")
+            self.assertTrue(open_profile(ord("g")))
+            open_tab.assert_called_with("https://github.com/faridarjmand")
+            self.assertTrue(open_profile(ord("f")))
+            open_tab.assert_called_with("https://farid.wtf/")
+            self.assertFalse(open_profile(-1))
+            self.assertFalse(open_profile(ord("p")))
+            self.assertTrue(all(len(line) < 34 for line in profile_lines(34)))
+
     def setUp(self):
         self.game = Game(80, random.Random(42))
         self.game.start()

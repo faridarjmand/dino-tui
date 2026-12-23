@@ -26,7 +26,7 @@ A Chrome Dino-inspired endless runner, reinvented for the terminal with Python a
 
 ## Quick start
 
-Requires Python 3.10+ and a terminal at least 48 columns × 20 rows.
+Requires Python 3.10+ and a terminal at least 48 columns × 23 rows.
 
 ```bash
 git clone https://github.com/faridarjmand/dino-tui.git ~/dino-tui
@@ -62,6 +62,7 @@ dino
 | `Space` / `↑` | Start, jump, or retry |
 | `P` | Pause / resume |
 | `R` | Reset round |
+| `L` / `G` / `F` | Open LinkedIn / GitHub / website (pauses gameplay) |
 | `Q` / `Esc` | Quit |
 
 Watch for incoming cacti, jump over them, and keep running as the desert gets faster. Your session best survives retries and terminal resizing; resizing begins a new round.
