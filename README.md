@@ -77,3 +77,9 @@ See the [development guide](docs/DEVELOPMENT.md) and [changelog](CHANGELOG.md).
 Enjoy the nostalgia? A star is always appreciated. ⭐
 
 Made independently. Not affiliated with Google or Chrome.
+
+## Creator
+
+**Farid Arjmand Manesh** · DevOps, SRE & Platform Engineering
+
+[Website](https://farid.wtf/) · [Interactive portfolio](https://faridarjmand.github.io/) · [LinkedIn](https://www.linkedin.com/in/faridarjmand/) · [GitHub](https://github.com/faridarjmand)

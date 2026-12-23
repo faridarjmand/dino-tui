@@ -175,6 +175,7 @@ def main(win):
         elif paused:
             center(win, rows//2, ' PAUSED  /  P TO RESUME ', curses.A_REVERSE | curses.A_BOLD)
         center(win, rows-2, 'Space / Up jump    P pause    R restart    Q quit')
+        center(win, rows-1, 'Created by Farid Arjmand Manesh', curses.A_DIM)
         win.refresh()
 
 
